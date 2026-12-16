@@ -249,6 +249,18 @@ input:invalid.touched, select:invalid.touched {
   box-shadow: 0 20px 40px -10px rgba(0,0,0,.2);
 }
 
+/* Hero sin foto: contenido centrado en una sola columna. */
+.hero-content-centered {
+  position: relative;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .hero-content-centered { padding: 4rem 1.5rem; }
+}
+
 .benefits-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -461,3 +473,134 @@ input:invalid.touched, select:invalid.touched {
 .category-card:hover .category-arrow-btn {
   background: #0a744f;
 }
+
+/* =========================================================
+   OFERTAS ESPECIALES DE DICIEMBRE (inicio): tarjetas sin
+   fotos, solo tipografía, bordes y color. CSS explícito para
+   que se vean bien aunque el CDN de Tailwind falle o tarde.
+========================================================= */
+.offers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 1.25rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .offers-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .offers-grid { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+}
+
+.offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: 1.75rem 1.25rem 1.5rem;
+  text-align: center;
+}
+.offer-card.featured {
+  border-color: #0d9464;
+  box-shadow: 0 10px 30px -12px rgba(13,148,100,.3);
+}
+
+.offer-card-badge {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f97316;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(249,115,22,.35);
+}
+
+.offer-card-number {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #0a744f;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  margin: 0.25rem 0 0;
+}
+.offer-card-sublabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin: 0.15rem 0 0;
+}
+
+.offer-card-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: #0d9464;
+  margin: 0.75rem 0;
+}
+
+.offer-card-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  text-align: left;
+  flex: 1;
+}
+.offer-card-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #475569;
+  padding: 0.3rem 0;
+}
+.offer-card-items li::before {
+  content: "✓";
+  color: #0d9464;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.offer-card-shipping {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(13,148,100,.1);
+  color: #0a744f;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.offer-card-cta {
+  width: 100%;
+  background: #f97316;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.offer-card-cta:hover { background: #ea580c; }
