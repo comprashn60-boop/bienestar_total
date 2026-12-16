@@ -500,7 +500,7 @@ input:invalid.touched, select:invalid.touched {
   background: #fff;
   border: 2px solid #e2e8f0;
   border-radius: 1.25rem;
-  padding: 1.75rem 1.25rem 1.5rem;
+  overflow: hidden;
   text-align: center;
 }
 .offer-card.featured {
@@ -508,11 +508,32 @@ input:invalid.touched, select:invalid.touched {
   box-shadow: 0 10px 30px -12px rgba(13,148,100,.3);
 }
 
+.offer-card-media-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.offer-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+
+.offer-card-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
 .offer-card-badge {
   position: absolute;
-  top: -0.75rem;
+  top: 0.75rem;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
   background: #f97316;
   color: #fff;
   font-size: 0.6875rem;

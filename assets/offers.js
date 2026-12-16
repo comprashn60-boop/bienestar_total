@@ -1,14 +1,15 @@
 /* =========================================================
    OFERTAS ESPECIALES DE DICIEMBRE (inicio)
    Paquetes promocionales de temporada, independientes del
-   catálogo normal de productos. Sin fotos: solo texto, tarjetas
-   y precios destacados.
+   catálogo normal de productos. Cada una usa su propia imagen
+   promocional (diseño de la campaña de diciembre).
 ========================================================= */
 const OFFERS = [
   {
     id: 1,
     label: "Oferta #1",
     price: 550,
+    imagen: "images/ofertas/oferta-1.jpg",
     items: [
       "1 Banda de pedal",
       "1 Banda para ejercitar brazos"
@@ -19,6 +20,7 @@ const OFFERS = [
     label: "Oferta #2",
     badge: "Ideal para regalar · 2x",
     price: 790,
+    imagen: "images/ofertas/oferta-2.jpg",
     items: [
       "2 Bandas de pedal",
       "2 Bandas para ejercitar brazos Gratis"
@@ -29,6 +31,7 @@ const OFFERS = [
     label: "Oferta #3",
     subLabel: "Kit #3",
     price: 650,
+    imagen: "images/ofertas/oferta-3.jpg",
     items: [
       "1 Banda de pedal",
       "1 Banda para ejercitar los brazos",
@@ -40,6 +43,7 @@ const OFFERS = [
     label: "Oferta #4",
     badge: "Set Completo",
     price: 1099,
+    imagen: "images/ofertas/oferta-4.jpg",
     items: [
       "1 Banda de pedal",
       "1 Banda para ejercitar brazos",
@@ -64,14 +68,19 @@ function renderOfferCards() {
   grid.innerHTML = OFFERS.map(offer => `
     <div class="offer-card ${offer.badge ? "featured" : ""}">
       ${offer.badge ? `<span class="offer-card-badge">${offer.badge}</span>` : ""}
-      <p class="offer-card-number">${offer.label}</p>
-      ${offer.subLabel ? `<p class="offer-card-sublabel">${offer.subLabel}</p>` : ""}
-      <p class="offer-card-price">${formatL(offer.price)}</p>
-      <ul class="offer-card-items">
-        ${offer.items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <span class="offer-card-shipping">🚚 Envío Gratis</span>
-      <button type="button" onclick="selectOffer(${offer.id})" class="offer-card-cta">Pedir esta oferta</button>
+      <button type="button" onclick="selectOffer(${offer.id})" class="offer-card-media-btn" aria-label="Pedir ${offer.label}">
+        <img src="${offer.imagen}" alt="${offer.label}: ${offer.items.join(", ")}" class="offer-card-media">
+      </button>
+      <div class="offer-card-body">
+        <p class="offer-card-number">${offer.label}</p>
+        ${offer.subLabel ? `<p class="offer-card-sublabel">${offer.subLabel}</p>` : ""}
+        <p class="offer-card-price">${formatL(offer.price)}</p>
+        <ul class="offer-card-items">
+          ${offer.items.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+        <span class="offer-card-shipping">🚚 Envío Gratis</span>
+        <button type="button" onclick="selectOffer(${offer.id})" class="offer-card-cta">Pedir esta oferta</button>
+      </div>
     </div>
   `).join("");
 }
