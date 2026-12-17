@@ -42,29 +42,64 @@ const products = [
   },
   {
     id: 5,
-    title: "Banda Body Gym Original de 6 Cuerdas",
+    title: "Banda Body Gym del Pedal",
     category: "FITNESS",
     badge: "Oferta",
     originalPrice: 850,
-    price: 700,
-    description: "Set completo de entrenamiento de alta resistencia. Incluye 1 Banda de Pedal de 6 tubos y 1 Banda elástica para brazos, pecho y espalda. Ideal para tonificar todo el cuerpo en casa o en el gimnasio. Material de látex duradero con asas de espuma antideslizantes.",
-    imagen: "images/banda-body-gym-6-cuerdas-regalo.jpg",
-    imagenes: [
-      "images/banda-body-gym-6-cuerdas-regalo.jpg",
-      "images/banda-body-gym-6-cuerdas-1.webp",
-      "images/banda-body-gym-6-cuerdas-2.jpg",
-      "images/banda-body-gym-6-cuerdas-3.jpg",
-      "images/banda-body-gym-6-cuerdas-4.jpg"
+    price: 550,
+    imagen: "images/ofertas/oferta-1.jpg",
+    /* Producto con selector de ofertas: cada opción trae su propia foto,
+       precio y contenido. La página de producto cambia la imagen, el
+       precio y la lista de "incluye" según la oferta seleccionada. */
+    offers: [
+      {
+        id: 1,
+        label: "Oferta #1",
+        price: 550,
+        imagen: "images/ofertas/oferta-1.jpg",
+        items: [
+          "1 Banda de pedal",
+          "1 Banda para ejercitar brazos"
+        ]
+      },
+      {
+        id: 2,
+        label: "Oferta #2",
+        badge: "Ideal para regalar · 2x",
+        price: 790,
+        imagen: "images/ofertas/oferta-2.jpg",
+        items: [
+          "2 Bandas de pedal",
+          "2 Bandas para ejercitar brazos Gratis"
+        ]
+      },
+      {
+        id: 3,
+        label: "Oferta #3",
+        subLabel: "Kit #3",
+        price: 650,
+        imagen: "images/ofertas/oferta-3.jpg",
+        items: [
+          "1 Banda de pedal",
+          "1 Banda para ejercitar los brazos",
+          "1 Banda para ejercitar las piernas"
+        ]
+      },
+      {
+        id: 4,
+        label: "Oferta #4",
+        subLabel: "Set Completo",
+        price: 1099,
+        imagen: "images/ofertas/oferta-4.jpg",
+        items: [
+          "1 Banda de pedal",
+          "1 Banda para ejercitar brazos",
+          "1 Banda para ejercitar piernas",
+          "1 Alfombra de ejercicio"
+        ]
+      }
     ],
-    promo: "🎁 ¡OFERTA ESPECIAL HOY! Por tu compra, llévate una Regalía: Una banda para ejercitar brazos GRATIS",
-    benefits: [
-      "Tonifica abdomen, piernas, brazos y espalda",
-      "Diseño de 6 tubos de alta resistencia y durabilidad",
-      "Mangos de espuma cómodos y antideslizantes",
-      "Ligero, portátil y fácil de usar en casa",
-      "Realiza ejercicios de brazos, piernas y espalda",
-      "Incluye de regalo una banda extra para ejercitar brazos"
-    ]
+    benefits: []
   },
   {
     id: 6,

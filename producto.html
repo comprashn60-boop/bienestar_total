@@ -133,6 +133,12 @@
 
         <div id="product-promo" class="hidden promo-banner"></div>
 
+        <!-- Selector de ofertas: solo aparece en productos que definen "offers" -->
+        <div id="offer-selector-wrapper" class="hidden mb-6">
+          <h2 class="font-heading font-bold text-sm text-dark mb-2 uppercase tracking-wide">Elige tu oferta</h2>
+          <div id="offer-selector" class="offer-select-grid"></div>
+        </div>
+
         <h2 class="font-heading font-bold text-sm text-dark mb-2 uppercase tracking-wide">Beneficios clave</h2>
         <ul id="product-benefits" class="space-y-2 mb-6"></ul>
 
@@ -146,7 +152,7 @@
   </section>
 
   <!-- ===================== GALERIA COMPLETA EN SECUENCIA ===================== -->
-  <section class="bg-slate-50 py-10 sm:py-14 px-4 sm:px-6">
+  <section id="gallery-sequence-section" class="bg-slate-50 py-10 sm:py-14 px-4 sm:px-6">
     <div id="gallery-sequence"></div>
   </section>
 
@@ -235,8 +241,10 @@
       <div id="modal-product-promo" class="hidden promo-banner"></div>
 
       <!-- Selector de cantidad -->
-      <p class="font-heading font-bold text-sm text-dark mb-2">Elige tu cantidad</p>
-      <div id="qty-selector" class="grid grid-cols-2 gap-2 mb-6"></div>
+      <div id="qty-selector-wrapper">
+        <p class="font-heading font-bold text-sm text-dark mb-2">Elige tu cantidad</p>
+        <div id="qty-selector" class="grid grid-cols-2 gap-2 mb-6"></div>
+      </div>
 
       <form id="order-form" novalidate class="space-y-4">
         <div>
