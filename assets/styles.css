@@ -891,3 +891,20 @@ input:invalid.touched, select:invalid.touched {
   font-size: 0.875rem;
   line-height: 1.6;
 }
+
+/* =========================================================
+   ENLACE DISCRETO DE WHATSAPP: debajo del boton principal de
+   pedido en productos con selector de ofertas, con el mensaje
+   prellenado de la oferta seleccionada en ese momento.
+========================================================= */
+.whatsapp-help-link {
+  display: block;
+  text-align: center;
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0d9464;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.whatsapp-help-link:hover { color: #0a744f; }

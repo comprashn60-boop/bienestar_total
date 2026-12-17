@@ -82,6 +82,13 @@ function renderOfferSelector(product) {
   `).join("");
 }
 
+/* Texto "Oferta #N (SubLabel - L. 0.00)" usado en el mensaje de ayuda
+   por WhatsApp (ej. "Oferta #4 (Set Completo - L. 1,099.00)"). */
+function offerWhatsAppDetail(offer) {
+  const inner = offer.subLabel ? `${offer.subLabel} - ${formatL(offer.price)}` : formatL(offer.price);
+  return `${offer.label} (${inner})`;
+}
+
 function applyOfferToProductPage(product, offer) {
   currentOfferForProduct = offer;
 
@@ -109,6 +116,10 @@ function applyOfferToProductPage(product, offer) {
   document.getElementById("summary-unit-total").textContent = formatL(offer.price);
   document.getElementById("summary-discount-row").classList.add("hidden");
   document.getElementById("summary-total").textContent = formatL(offer.price);
+
+  const whatsappHelpLink = document.getElementById("whatsapp-help-link");
+  const message = `Hola, quiero información de la ${offerWhatsAppDetail(offer)} de ${product.title}`;
+  whatsappHelpLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 function selectProductOffer(offerId) {
@@ -190,6 +201,7 @@ function initProductPage() {
     document.getElementById("gallery-sequence").innerHTML = "";
     document.getElementById("offer-selector-wrapper").classList.remove("hidden");
     document.getElementById("offer-select-hint").classList.remove("hidden");
+    document.getElementById("whatsapp-help-link").classList.remove("hidden");
     document.getElementById("qty-selector-wrapper").classList.add("hidden");
     document.getElementById("modal-product-promo").classList.add("hidden");
     document.getElementById("faq-section").classList.remove("hidden");
