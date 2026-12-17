@@ -144,7 +144,7 @@ function renderRoutines(product) {
 /* Lleva al cliente de vuelta al selector de ofertas / botón de pedido,
    llamado desde el CTA de la sección de rutinas. */
 function scrollToOrderArea() {
-  const target = document.getElementById("offer-selector-section") || document.getElementById("product-main");
+  const target = document.getElementById("offer-selector-wrapper") || document.getElementById("product-main");
   if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -188,7 +188,8 @@ function initProductPage() {
     document.getElementById("thumbnail-row").innerHTML = "";
     document.getElementById("gallery-sequence-section").classList.add("hidden");
     document.getElementById("gallery-sequence").innerHTML = "";
-    document.getElementById("offer-selector-section").classList.remove("hidden");
+    document.getElementById("offer-selector-wrapper").classList.remove("hidden");
+    document.getElementById("offer-select-hint").classList.remove("hidden");
     document.getElementById("qty-selector-wrapper").classList.add("hidden");
     document.getElementById("modal-product-promo").classList.add("hidden");
     document.getElementById("faq-section").classList.remove("hidden");

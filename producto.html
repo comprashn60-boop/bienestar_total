@@ -125,16 +125,23 @@
         <h1 id="product-title" class="font-heading font-extrabold text-2xl sm:text-3xl text-dark mb-2 leading-snug"></h1>
         <p id="product-description" class="text-slate-600 text-sm sm:text-base mb-4"></p>
 
-        <div class="flex items-baseline gap-3 mb-5">
+        <div class="flex items-baseline gap-3 mb-1">
           <span id="product-original-price" class="text-slate-400 line-through text-base"></span>
           <span id="product-price" class="text-primary font-heading font-extrabold text-3xl"></span>
           <span id="product-shipping-badge" class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Envío Gratis</span>
         </div>
+        <p id="offer-select-hint" class="hidden text-xs sm:text-sm font-semibold text-primary mb-4">Toca una oferta para elegir la tuya (todas incluyen Envío Gratis)</p>
 
         <div id="product-promo" class="hidden promo-banner"></div>
 
         <h2 class="font-heading font-bold text-sm text-dark mb-2 uppercase tracking-wide">Beneficios clave</h2>
         <ul id="product-benefits" class="space-y-2 mb-6"></ul>
+
+        <!-- Selector de ofertas: solo aparece en productos que definen "offers", justo encima del botón de pedido -->
+        <div id="offer-selector-wrapper" class="hidden mb-6">
+          <h2 class="font-heading font-bold text-sm text-dark mb-3 uppercase tracking-wide">Elige tu oferta</h2>
+          <div id="offer-selector" class="offer-select-grid"></div>
+        </div>
 
         <button type="button" onclick="openOrderModal()"
           class="pulse-cta w-full bg-accent hover:bg-orange-600 text-white font-heading font-extrabold text-base py-4 rounded-xl transition-colors shadow-lg shadow-accent/30 flex items-center justify-center gap-2">
@@ -142,14 +149,6 @@
         </button>
         <p class="text-center text-[11px] text-slate-400 mt-2">💵 Pago contra entrega · 🚚 Envío gratis a todo Honduras</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== SELECTOR DE OFERTAS: a todo el ancho (solo productos que definen "offers") ===================== -->
-  <section id="offer-selector-section" class="hidden bg-slate-50 border-y border-slate-200 py-8 sm:py-12 px-4 sm:px-6">
-    <div class="product-container">
-      <h2 class="font-heading font-extrabold text-lg sm:text-xl text-dark mb-5 text-center uppercase tracking-wide">Elige tu oferta</h2>
-      <div id="offer-selector" class="offer-select-grid"></div>
     </div>
   </section>
 
