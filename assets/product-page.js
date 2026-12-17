@@ -45,10 +45,10 @@ function renderGallerySequence(product) {
 function renderReviews(product) {
   const reviews = getProductReviews(product);
   document.getElementById("reviews-grid").innerHTML = reviews.map(r => `
-    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-      <div class="star-rating text-sm mb-1">${renderStars(r.rating)}</div>
-      <p class="text-sm text-slate-700 mb-2">"${r.text}"</p>
-      <p class="text-xs font-bold text-dark">${r.name}</p>
+    <div class="review-card">
+      <div class="review-stars">${renderStars(r.rating)}</div>
+      <p class="review-text">"${r.text}"</p>
+      <p class="review-name">${r.name}</p>
     </div>
   `).join("");
 }
@@ -144,7 +144,7 @@ function renderRoutines(product) {
 /* Lleva al cliente de vuelta al selector de ofertas / botón de pedido,
    llamado desde el CTA de la sección de rutinas. */
 function scrollToOrderArea() {
-  const target = document.getElementById("offer-selector-wrapper") || document.getElementById("product-main");
+  const target = document.getElementById("offer-selector-section") || document.getElementById("product-main");
   if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -188,9 +188,11 @@ function initProductPage() {
     document.getElementById("thumbnail-row").innerHTML = "";
     document.getElementById("gallery-sequence-section").classList.add("hidden");
     document.getElementById("gallery-sequence").innerHTML = "";
-    document.getElementById("offer-selector-wrapper").classList.remove("hidden");
+    document.getElementById("offer-selector-section").classList.remove("hidden");
     document.getElementById("qty-selector-wrapper").classList.add("hidden");
     document.getElementById("modal-product-promo").classList.add("hidden");
+    document.getElementById("faq-section").classList.remove("hidden");
+    document.getElementById("product-main").classList.add("product-offers-mode");
 
     applyOfferToProductPage(product, product.offers[0]);
   } else {

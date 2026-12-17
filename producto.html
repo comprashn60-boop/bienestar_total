@@ -128,16 +128,10 @@
         <div class="flex items-baseline gap-3 mb-5">
           <span id="product-original-price" class="text-slate-400 line-through text-base"></span>
           <span id="product-price" class="text-primary font-heading font-extrabold text-3xl"></span>
-          <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Envío Gratis</span>
+          <span id="product-shipping-badge" class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Envío Gratis</span>
         </div>
 
         <div id="product-promo" class="hidden promo-banner"></div>
-
-        <!-- Selector de ofertas: solo aparece en productos que definen "offers" -->
-        <div id="offer-selector-wrapper" class="hidden mb-6">
-          <h2 class="font-heading font-bold text-sm text-dark mb-2 uppercase tracking-wide">Elige tu oferta</h2>
-          <div id="offer-selector" class="offer-select-grid"></div>
-        </div>
 
         <h2 class="font-heading font-bold text-sm text-dark mb-2 uppercase tracking-wide">Beneficios clave</h2>
         <ul id="product-benefits" class="space-y-2 mb-6"></ul>
@@ -148,6 +142,14 @@
         </button>
         <p class="text-center text-[11px] text-slate-400 mt-2">💵 Pago contra entrega · 🚚 Envío gratis a todo Honduras</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== SELECTOR DE OFERTAS: a todo el ancho (solo productos que definen "offers") ===================== -->
+  <section id="offer-selector-section" class="hidden bg-slate-50 border-y border-slate-200 py-8 sm:py-12 px-4 sm:px-6">
+    <div class="product-container">
+      <h2 class="font-heading font-extrabold text-lg sm:text-xl text-dark mb-5 text-center uppercase tracking-wide">Elige tu oferta</h2>
+      <div id="offer-selector" class="offer-select-grid"></div>
     </div>
   </section>
 
@@ -197,6 +199,31 @@
         <p class="text-slate-500 text-sm mt-1">Esto opinan quienes ya lo compraron</p>
       </div>
       <div id="reviews-grid" class="reviews-grid-responsive"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PREGUNTAS FRECUENTES (solo productos que definen "offers") ===================== -->
+  <section id="faq-section" class="hidden bg-white border-y border-slate-200 py-10 sm:py-14 px-4 sm:px-6">
+    <div class="faq-container">
+      <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-dark text-center mb-6">Preguntas Frecuentes</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-question">¿Cómo funciona el pago contra entrega?</summary>
+          <p class="faq-answer">Pagas en efectivo al recibir tu pedido directamente en tu casa o trabajo.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">¿El envío es gratis a todo Honduras?</summary>
+          <p class="faq-answer">Sí, el envío es gratis a nivel nacional en cualquiera de las 4 ofertas de diciembre.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">¿Cuánto tarda en llegar mi pedido?</summary>
+          <p class="faq-answer">Entre 1 y 3 días hábiles según tu ciudad o municipio.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">¿Cómo elijo la oferta que quiero?</summary>
+          <p class="faq-answer">Solo toca la tarjeta de tu oferta favorita arriba, verifica lo que incluye y pulsa "¡HACER PEDIDO AHORA!".</p>
+        </details>
+      </div>
     </div>
   </section>
 

@@ -627,13 +627,22 @@ input:invalid.touched, select:invalid.touched {
 .offer-card-cta:hover { background: #ea580c; }
 
 /* =========================================================
-   SELECTOR DE OFERTAS DENTRO DE /producto/:id (tarjetas más
-   compactas que las del inicio, para la columna de info).
+   SELECTOR DE OFERTAS DENTRO DE /producto/:id: seccion a todo
+   el ancho de la página, 2 columnas en celular y 4 en escritorio
+   para que cada tarjeta se vea grande y legible al instante.
 ========================================================= */
 .offer-select-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .offer-select-grid { gap: 1.25rem; }
+}
+@media (min-width: 900px) {
+  .offer-select-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 .offer-select-card {
@@ -644,60 +653,68 @@ input:invalid.touched, select:invalid.touched {
   text-align: center;
   background: #fff;
   border: 2px solid #e2e8f0;
-  border-radius: 0.85rem;
-  padding: 0.6rem;
+  border-radius: 1rem;
+  padding: 0.75rem;
   cursor: pointer;
-  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease, transform .15s ease;
 }
-.offer-select-card:hover { border-color: #94a3b8; }
+.offer-select-card:hover { border-color: #94a3b8; transform: translateY(-2px); }
 .offer-select-card.selected {
   border-color: #0d9464;
-  box-shadow: 0 0 0 2px rgba(13,148,100,.2);
+  box-shadow: 0 0 0 3px rgba(13,148,100,.2);
   background: #ecfdf5;
+}
+@media (min-width: 900px) {
+  .offer-select-card { padding: 1.1rem; }
+}
+
+/* Insignia dentro del flujo normal de la tarjeta (no flotante), para
+   que nunca se corte ni se encime con el texto en celulares angostos. */
+.offer-select-badge {
+  align-self: center;
+  background: #f97316;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(249,115,22,.35);
+  margin-bottom: 0.5rem;
 }
 
 .offer-select-img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 0.6rem;
-  margin-bottom: 0.4rem;
+  border-radius: 0.75rem;
+  margin-bottom: 0.6rem;
   pointer-events: none;
 }
 
 .offer-select-label {
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #0a744f;
   text-transform: uppercase;
   letter-spacing: .01em;
+  line-height: 1.3;
   margin: 0;
 }
 
 .offer-select-price {
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 0.9375rem;
+  font-size: 1.25rem;
   color: #0d9464;
-  margin: 0.15rem 0 0;
+  margin: 0.25rem 0 0;
 }
-
-.offer-select-badge {
-  position: absolute;
-  top: -0.4rem;
-  right: -0.4rem;
-  z-index: 2;
-  background: #f97316;
-  color: #fff;
-  font-size: 0.5625rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .01em;
-  padding: 0.2rem 0.45rem;
-  border-radius: 9999px;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(249,115,22,.4);
+@media (min-width: 900px) {
+  .offer-select-label { font-size: 0.9375rem; }
+  .offer-select-price { font-size: 1.5rem; }
 }
 
 /* =========================================================
@@ -752,4 +769,139 @@ input:invalid.touched, select:invalid.touched {
   color: #64748b;
   margin: 0;
   line-height: 1.5;
+}
+
+/* =========================================================
+   RESEÑAS: estilo base (igual en todo el catálogo). Las clases
+   .product-offers-mode de abajo solo agrandan el texto en la
+   página con selector de ofertas, sin tocar el resto del sitio.
+========================================================= */
+.review-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.review-stars {
+  color: #f59e0b;
+  letter-spacing: 1px;
+  font-size: 0.875rem;
+  margin: 0 0 0.25rem;
+}
+.review-text {
+  font-size: 0.875rem;
+  color: #334155;
+  margin: 0 0 0.5rem;
+  line-height: 1.5;
+}
+.review-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* =========================================================
+   MODO "PAGINA CON OFERTAS" (/producto/5 por ahora): ajustes
+   de tamaño y contraste exclusivos de esta página, activados
+   por JS agregando la clase product-offers-mode a <main>.
+========================================================= */
+.product-offers-mode #product-price {
+  font-size: 2.25rem;
+}
+@media (min-width: 640px) {
+  .product-offers-mode #product-price { font-size: 2.75rem; }
+}
+
+/* Aprovecha mejor el ancho en escritorio: foto principal un poco más
+   grande y con más aire respecto a la columna de info. */
+@media (min-width: 1024px) {
+  .product-offers-mode .product-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+  }
+}
+
+.product-offers-mode #product-shipping-badge {
+  background: #0d9464;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  letter-spacing: .02em;
+  box-shadow: 0 2px 8px rgba(13,148,100,.3);
+}
+
+.product-offers-mode .review-card {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+}
+.product-offers-mode .review-stars {
+  font-size: 1.125rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+.product-offers-mode .review-text {
+  font-size: 0.9375rem;
+  color: #1e293b;
+  line-height: 1.65;
+  margin-bottom: 0.85rem;
+}
+.product-offers-mode .review-name {
+  font-size: 0.8125rem;
+  color: #0a744f;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+/* =========================================================
+   PREGUNTAS FRECUENTES: acordeón nativo (<details>/<summary>),
+   sin JS, accesible y con cierre fácil al tocar de nuevo.
+========================================================= */
+.faq-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.faq-item {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+.faq-question {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #0f172a;
+}
+.faq-question::-webkit-details-marker { display: none; }
+.faq-question::after {
+  content: "+";
+  font-size: 1.375rem;
+  line-height: 1;
+  color: #0d9464;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform .2s ease;
+}
+.faq-item[open] .faq-question::after { transform: rotate(45deg); }
+.faq-answer {
+  margin: 0;
+  padding: 0 1.25rem 1.1rem;
+  color: #475569;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
