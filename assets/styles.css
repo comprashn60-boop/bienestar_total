@@ -699,3 +699,57 @@ input:invalid.touched, select:invalid.touched {
   white-space: nowrap;
   box-shadow: 0 2px 6px rgba(249,115,22,.4);
 }
+
+/* =========================================================
+   RUTINAS: seccion persuasiva en /producto/:id (solo productos
+   que la definen). Imagenes en 2 columnas en PC, apiladas en
+   celular, con zoom al tocar.
+========================================================= */
+.routines-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+@media (min-width: 768px) {
+  .routines-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.routine-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  margin: 0;
+}
+
+.routine-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+.routine-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.routine-caption { padding: 1rem 1.25rem; }
+.routine-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: #0f172a;
+  margin: 0 0 0.35rem;
+}
+.routine-desc {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}

@@ -99,7 +99,21 @@ const products = [
         ]
       }
     ],
-    benefits: []
+    benefits: [],
+    /* Rutinas de entrenamiento: sección persuasiva exclusiva de este
+       producto, debajo de las ofertas y beneficios clave. */
+    routines: [
+      {
+        title: "Rutina para fortalecer todo el cuerpo",
+        description: "Abdomen, Espalda y brazos, Piernas, Brazos — 3 series de 30 repeticiones",
+        imagen: "images/rutinas/rutina-todo-el-cuerpo.webp"
+      },
+      {
+        title: "Rutina en casa de abdominales y cuerpo completo",
+        description: "8 ejercicios: crunch con resistencia, remo sentado, giros rusos, elevación de piernas, abdominal en V, remo inclinado, extensión de brazos y pullover en el suelo — 3 series de 15 repeticiones",
+        imagen: "images/rutinas/rutina-abdominales.webp"
+      }
+    ]
   },
   {
     id: 6,

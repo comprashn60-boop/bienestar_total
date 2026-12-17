@@ -116,6 +116,38 @@ function selectProductOffer(offerId) {
   if (offer) applyOfferToProductPage(currentProduct, offer);
 }
 
+/* =========================================================
+   RUTINAS: seccion persuasiva, solo en productos que la definen
+========================================================= */
+function renderRoutines(product) {
+  const section = document.getElementById("routines-section");
+  if (!product.routines || !product.routines.length) {
+    section.classList.add("hidden");
+    return;
+  }
+
+  document.getElementById("routines-grid").innerHTML = product.routines.map(r => `
+    <figure class="routine-card">
+      <button type="button" class="routine-img-btn" onclick="openLightbox('${r.imagen}', '${r.title.replace(/'/g, "\\'")}')" aria-label="Ver ${r.title} en grande">
+        <img src="${r.imagen}" alt="${r.title}" class="routine-img" loading="lazy">
+      </button>
+      <figcaption class="routine-caption">
+        <p class="routine-title">${r.title}</p>
+        <p class="routine-desc">${r.description}</p>
+      </figcaption>
+    </figure>
+  `).join("");
+
+  section.classList.remove("hidden");
+}
+
+/* Lleva al cliente de vuelta al selector de ofertas / botón de pedido,
+   llamado desde el CTA de la sección de rutinas. */
+function scrollToOrderArea() {
+  const target = document.getElementById("offer-selector-wrapper") || document.getElementById("product-main");
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function initProductPage() {
   const productId = getRequestedProductId();
   const product = products.find(p => p.id === productId);
@@ -193,6 +225,7 @@ function initProductPage() {
   }
 
   renderReviews(product);
+  renderRoutines(product);
 
   /* Select de departamentos */
   departmentSelect = document.getElementById("field-department");
